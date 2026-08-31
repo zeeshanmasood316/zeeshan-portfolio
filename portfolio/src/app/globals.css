@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* dark surface — warm charcoal-brown, not near-black */
+  --color-ink: #4a413c;
+  --color-ink-2: #39322e;
+
+  /* dark-surface text */
+  --color-paper: #ebefee;
+  --color-paper-soft: #e4e2db;
+
+  /* accent — warm terracotta */
+  --color-accent: #bb6c43;
+  --color-accent-2: #c8906d;
+  /* text/border-safe variant of accent for use on the LIGHT surface (and as
+     solid-button fills, where literal accent under paper-colored text falls
+     short of AA) — a darkened tonal variation, not a new hue. ~4.5:1 on
+     --color-cream / with --color-paper text on top of it. */
+  --color-accent-deep: #9d5b38;
+  /* text-safe variant of accent for use on the DARK surface — literal accent
+     only reaches ~2.5:1 against the new (lighter) ink, so eyebrow/label text
+     uses this lightened tonal variation instead. ~4.6:1 on --color-ink. */
+  --color-accent-light: #d6a68e;
+
+  /* neutral */
+  --color-mute: #ccb499;
+  --color-line: rgba(204, 180, 153, 0.16);
+  --color-line-strong: rgba(204, 180, 153, 0.28);
+
+  /* light project-section surface */
+  --color-cream: #ebefee;
+  --color-cream-ink: #4a413c;
+  --color-cream-line: rgba(74, 65, 60, 0.14);
+
+  --font-display: var(--font-satoshi);
+  --font-sans: var(--font-clash-display);
+  --font-mono: var(--font-jetbrains);
+
+  --container-edge: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  @theme inline {
+    --container-edge: 2.5rem;
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  border-color: var(--color-line);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  /* Sized for the dark surface, which is the overwhelming majority of the
+     site (~4.6:1 against --color-ink); the light project-section surface
+     overrides this locally with --color-accent-deep instead, since no single
+     accent tone clears AA against both a warm mid-dark and a light surface. */
+  outline: 2px solid var(--color-accent-light);
+  outline-offset: 3px;
+}
+
+.on-light :focus-visible {
+  outline-color: var(--color-accent-deep);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Editorial type scale                                                   */
+/* ---------------------------------------------------------------------- */
+
+.text-display-1 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.96;
+  font-size: clamp(2.75rem, 4.6vw + 1.5rem, 9.5rem);
+}
+
+.text-display-2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
+  font-size: clamp(2.25rem, 2.8vw + 1.25rem, 5.25rem);
+}
+
+.text-display-3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  font-size: clamp(1.5rem, 1.4vw + 1rem, 2.5rem);
+}
+
+.text-eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.text-mega-number {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.85;
+  font-size: clamp(4rem, 9vw + 1rem, 11rem);
+}
+
+/* ---------------------------------------------------------------------- */
+/* Grain texture — subtle, static, cheap                                  */
+/* ---------------------------------------------------------------------- */
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------------------------------- */
+/* Custom cursor — desktop/pointer devices only, see CustomCursor.tsx     */
+/* ---------------------------------------------------------------------- */
+
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Marquee                                                                 */
+/* ---------------------------------------------------------------------- */
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+/* ---------------------------------------------------------------------- */
+/* Reduced motion                                                         */
+/* ---------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
